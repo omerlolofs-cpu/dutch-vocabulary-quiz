@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار مفردات هولندية</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#182230;font-family:Arial,Tahoma,sans-serif}
+main{max-width:720px;margin:24px auto;padding:18px}.card{background:white;border-radius:18px;padding:24px;box-shadow:0 8px 28px #17203312}
+h1{font-size:25px;margin:0 0 8px}.sub{color:#667085;margin:0 0 20px;line-height:1.7}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+button,select{font:inherit;border:1px solid #d0d5dd;border-radius:10px;padding:11px 14px;background:white;color:#182230;cursor:pointer}
+button.primary{background:#1769aa;color:white;border-color:#1769aa}button:disabled{opacity:.5;cursor:default}
+.top{display:flex;justify-content:space-between;color:#667085;font-size:14px;margin:16px 0 10px}
+.bar{height:8px;background:#eaecf0;border-radius:9px;overflow:hidden}.fill{height:100%;background:#26845b;width:0;transition:.2s}
+.question{font-size:25px;font-weight:700;text-align:center;padding:30px 8px;direction:auto;min-height:110px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer{min-height:58px;text-align:center;direction:auto}.answer.correct{background:#e8f7ee;border-color:#27945b}.answer.wrong{background:#fff0ef;border-color:#d92d20}
+.feedback{min-height:48px;margin:16px 0 4px;line-height:1.6;font-weight:600}.muted{color:#667085;font-weight:400}
+.footer{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px}
+.result{text-align:center;padding:22px 4px}.score{font-size:42px;font-weight:800;margin:12px}
+@media(max-width:520px){main{margin:8px auto;padding:10px}.card{padding:18px}.answers{grid-template-columns:1fr}.question{font-size:22px;padding:22px 4px}}
+</style></head>
+<body><main><section class="card">
+<h1>🧠 اختبار حفظ المفردات الهولندية</h1>
+<p class="sub">اختبر نفسك واختر الترجمة الصحيحة. يمكنك تغيير اتجاه الاختبار وإعادة الكلمات التي أخطأت فيها.</p>
+<div class="controls">
+<select id="mode" aria-label="اتجاه الاختبار"><option value="nl">هولندي ← اختر المعنى العربي/الإنجليزي</option><option value="en">إنجليزي ← اختر الكلمة الهولندية</option></select>
+<select id="count" aria-label="عدد الأسئلة"><option value="20">20 سؤالاً</option><option value="40">40 سؤالاً</option><option value="all">كل الكلمات</option></select>
+<button id="restart" class="primary">ابدأ اختباراً جديداً</button>
+</div>
+<div id="quiz">
+<div class="top"><span id="progress">السؤال 1</span><span id="score">النتيجة: 0</span></div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="question" id="question"></div>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback"></div>
+<div class="footer"><span class="muted" id="hint">اختر إجابة واحدة</span><button id="next" class="primary" disabled>السؤال التالي ←</button></div>
+</div>
+<div id="result" class="result" hidden></div>
+</section><p class="sub" style="text-align:center;margin-top:14px">نصيحة: حاول تذكر الإجابة قبل النظر إلى الخيارات.</p></main>
+<script>
+const data = [["Ruzie", "Argument"], ["Nap", "Fake"], ["verkiezingen", "Election"], ["Enkel", "Single"], ["Afspraak", "Appointment / agreement"], ["wisselvallig", "Unpredictable / changeable"], ["Overleggen", "To discuss / consult"], ["Nood", "Emergency / need"], ["Noodsituatie", "Emergency situation"], ["plak", "Layer / slice"], ["Zelfs", "Even"], ["Helemaal", "Totally / completely"], ["Machinist", "Train driver"], ["Streekvervoer", "Regional public transport"], ["Chaotisch", "Chaotic / disorganized"], ["De chaos", "The chaos"], ["Werkgever", "Employer"], ["Stilstaan", "To stand still / stop"], ["Voorstel", "Proposal"], ["Toeslagen", "Benefits"], ["vooral", "Particularly / especially / mainly"], ["Regelingen", "Arrangements"], ["Aantal", "Number of"], ["Veranderen", "To change"], ["Bang", "Scared"], ["Daardoor", "Because of that / as a result"], ["zwaarder", "Heavier"], ["Daarom", "That's why / for that reason"], ["Meedoen", "To join in / participate"], ["Verwarring", "Confusion"], ["Steekpartij", "Stabbing"], ["Waarna", "After which / after that"], ["Sterven", "To die / pass away"], ["Neergestoken", "Stabbed"], ["Hij is neergestoken", "He is stabbed"], ["Verdachten", "Suspects"], ["Slachtoffer", "Victim"], ["Volgens", "According to"], ["Reanimeren", "To resuscitate"], ["Bekend", "Known / well-known"], ["Onduidelijk", "Unclear"], ["Duidelijk", "Clear"], ["Al wel", "Already"], ["Onderzoek", "Investigation / to investigate"], ["Net", "Just"], ["Iets", "A little bit / something"], ["Erbij", "With it / included"], ["Buurt", "Neighborhood / nearby area"], ["Omschreven", "Described"], ["Sfeer", "Atmosphere"], ["Onrustig", "Restless / unsettled"], ["Voorstellen", "To introduce / imagine"], ["Ontzettend", "Very / extremely"], ["Heftig", "Intense / shocking"], ["Heftige explosie", "Intense explosion"], ["Daarbij", "In addition / besides"], ["Raken", "To hit"], ["Gewond", "Injured"], ["Hij raakte gewond", "He got injured"], ["Ontploffing", "Blast / explosion"], ["Vaak", "Often"], ["Vaker", "More often"], ["Afgaan", "To go off"], ["Zich", "Oneself / himself / herself / itself / themselves"], ["Straks", "Later / soon"], ["Scherven", "Pieces of broken glass"], ["Stof", "Dust"], ["Eerder", "Before / earlier"], ["Geplaatst", "Placed / installed / posted"], ["Rijden", "To drive"], ["Voorlopig", "Temporary / for now"], ["Plaatsvervangend", "Vice / substitute"], ["Maatregelen", "Measures"], ["Beveiliging", "Security"], ["Gelden", "To apply / be valid"], ["Doodlopend", "Dead-end"], ["Ieder", "Every / any"], ["Geval", "Case"], ["In ieder geval", "In any case"]];
+let deck=[], index=0, score=0, wrong=[], locked=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(source=data){
+  const n=$('count').value==='all'?source.length:Number($('count').value);
+  deck=shuffle(source).slice(0,n); index=0;score=0;wrong=[];locked=false;
+  $('quiz').hidden=false;$('result').hidden=true;render();
+}
+function render(){
+  locked=false;const item=deck[index], mode=$('mode').value;
+  const prompt=mode==='nl'?item[0]:item[1], correct=mode==='nl'?item[1]:item[0];
+  $('question').textContent=prompt;$('progress').textContent=`السؤال ${index+1} من ${deck.length}`;
+  $('score').textContent=`النتيجة: ${score}`;$('fill').style.width=`${index/deck.length*100}%`;
+  $('feedback').textContent='';$('hint').textContent='اختر إجابة واحدة';$('next').disabled=true;
+  const pool=shuffle(data.filter(x=>x!==item)).slice(0,3).map(x=>mode==='nl'?x[1]:x[0]);
+  const options=shuffle([correct,...pool]);$('answers').innerHTML='';
+  options.forEach(option=>{const b=document.createElement('button');b.className='answer';b.textContent=option;b.onclick=()=>choose(b,option,correct,item);$('answers').appendChild(b)});
+}
+function choose(btn,choice,correct,item){
+ if(locked)return;locked=true;
+ [...$('answers').children].forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add('correct')});
+ if(choice===correct){score++;$('feedback').textContent='✓ إجابة صحيحة!';$('feedback').style.color='#167647'}
+ else{btn.classList.add('wrong');wrong.push(item);$('feedback').textContent=`✗ الإجابة الصحيحة: ${correct}`;$('feedback').style.color='#b42318'}
+ $('score').textContent=`النتيجة: ${score}`;$('next').disabled=false;
+ $('next').textContent=index===deck.length-1?'عرض النتيجة':'السؤال التالي ←';
+}
+function finish(){
+ $('quiz').hidden=true;$('result').hidden=false;
+ const pct=Math.round(score/deck.length*100);
+ $('result').innerHTML=`<div style="font-size:22px;font-weight:700">انتهى الاختبار! 🎉</div><div class="score">${score} / ${deck.length}</div><div>${pct}% إجابات صحيحة</div><p class="muted">${wrong.length?`لديك ${wrong.length} كلمة تحتاج إلى مراجعة.`:'ممتاز! لم تخطئ في أي كلمة.'}</p><div class="controls" style="justify-content:center;margin-top:22px"><button class="primary" id="again">اختبار جديد</button>${wrong.length?'<button id="retry">أعد الكلمات الخاطئة</button>':''}</div>`;
+ $('again').onclick=()=>start();
+ if(wrong.length)$('retry').onclick=()=>{ $('count').value='all'; start(wrong); };
+}
+$('next').onclick=()=>{if(index<deck.length-1){index++;render()}else finish()};
+$('restart').onclick=()=>start();$('mode').onchange=()=>start();
+$('count').onchange=()=>start();
+start();
+</script></body></html>
