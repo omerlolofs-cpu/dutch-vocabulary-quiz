@@ -13,10 +13,10 @@ button,select,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.
 .layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:18px}.panel,.maincard{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px #29234d0a}.panel{padding:16px;height:max-content}.panel h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:4px 0 12px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:11px;color:#555a70;font-weight:650}.nav button.active,.nav button:hover{background:#f0efff;color:var(--brand)}.panel .tip{font-size:12px;line-height:1.55;color:var(--muted);background:#f8f7ff;border-radius:12px;padding:12px;margin-top:18px}
 .maincard{padding:24px;min-height:570px}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.toolbar select,.toolbar button,.secondary{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 12px;color:var(--ink)}.primary{background:var(--brand)!important;color:white!important;border-color:var(--brand)!important;font-weight:700}.progressline{height:8px;background:#eeedf5;border-radius:20px;overflow:hidden;margin:12px 0 18px}.progressfill{height:100%;width:0;background:linear-gradient(90deg,#7567e8,#a193ff);transition:width .25s}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
 .question{font-size:27px;font-weight:800;text-align:center;margin:15px 0 8px;min-height:42px;overflow-wrap:anywhere}.subquestion{text-align:center;color:var(--muted);font-size:14px;margin-bottom:14px}
-.art{height:175px;border-radius:18px;background:linear-gradient(135deg,#f1efff,#fff3e9);display:grid;place-items:center;position:relative;overflow:hidden;margin:12px auto 18px;max-width:440px}.art:before,.art:after{content:"";position:absolute;border-radius:50%;background:#ffffff80}.art:before{width:150px;height:150px;left:-42px;top:-60px}.art:after{width:110px;height:110px;right:-20px;bottom:-45px}.art .emoji{font-size:86px;filter:drop-shadow(0 8px 5px #342b4a20);z-index:1;animation:bob 2.8s ease-in-out infinite}.art .spark{position:absolute;font-size:22px;z-index:2}.art .s1{top:25px;right:28%}.art .s2{bottom:25px;left:28%}@keyframes bob{50%{transform:translateY(-7px) rotate(2deg)}}
+.art{height:175px;border-radius:18px;background:linear-gradient(135deg,#f1efff,#fff3e9);display:grid;place-items:center;position:relative;overflow:hidden;margin:12px auto 18px;max-width:440px}.art:before,.art:after{content:"";position:absolute;border-radius:50%;background:#ffffff80}.art:before{width:150px;height:150px;left:-42px;top:-60px}.art:after{width:110px;height:110px;right:-20px;bottom:-45px}.art .emoji{font-size:64px;white-space:nowrap;line-height:1.2;filter:drop-shadow(0 8px 5px #342b4a20);z-index:1;animation:bob 2.8s ease-in-out infinite}.art .spark{position:absolute;font-size:22px;z-index:2}.art .s1{top:25px;right:28%}.art .s2{bottom:25px;left:28%}@keyframes bob{50%{transform:translateY(-7px) rotate(2deg)}}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:650px;margin:0 auto}.answer{border:1.5px solid var(--line);background:white;border-radius:13px;padding:15px 12px;min-height:58px;font-weight:650;color:var(--ink);transition:.15s}.answer:hover:not(:disabled){border-color:var(--brand);background:#f8f7ff;transform:translateY(-1px)}.answer.correct{background:#eaf8f0;border-color:#31a36c;color:#126a43}.answer.wrong{background:#fff0f1;border-color:#df6875;color:#a52d3a}
 .feedback{min-height:50px;text-align:center;margin:16px 0 4px;font-weight:700;line-height:1.5}.feedback small{display:block;font-weight:400;color:var(--muted);margin-top:3px}.actions{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:10px}.actions button,.result-actions button{border-radius:11px;padding:12px 17px;border:1px solid var(--line);background:white;font-weight:700}.actions .primary,.result-actions .primary{background:var(--brand);color:white;border-color:var(--brand)}
-.hidden{display:none!important}.screen-title{font-size:25px;margin:0 0 7px}.screen-desc{color:var(--muted);margin:0 0 20px;line-height:1.6}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.wordcard{border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff}.wordcard .miniart{font-size:35px;background:#f4f2ff;border-radius:12px;text-align:center;padding:13px;margin-bottom:9px}.wordcard strong{display:block}.wordcard span{font-size:13px;color:var(--muted)}.wordcard button{margin-top:10px;border:1px solid var(--line);background:white;border-radius:9px;padding:7px 9px}
+.hidden{display:none!important}.screen-title{font-size:25px;margin:0 0 7px}.screen-desc{color:var(--muted);margin:0 0 20px;line-height:1.6}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.wordcard{border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff}.wordcard .miniart{font-size:30px;white-space:nowrap;background:#f4f2ff;border-radius:12px;text-align:center;padding:13px;margin-bottom:9px}.wordcard strong{display:block}.wordcard span{font-size:13px;color:var(--muted)}.wordcard button{margin-top:10px;border:1px solid var(--line);background:white;border-radius:9px;padding:7px 9px}
 .result{text-align:center;padding:22px 10px}.bigscore{font-size:48px;font-weight:850;color:var(--brand);margin:12px}.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}.metricgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.metric{background:#f7f6fc;border-radius:13px;padding:15px}.metric b{display:block;font-size:23px}.metric span{font-size:12px;color:var(--muted)}.listrow{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}.listrow:last-child{border:0}.listrow small{color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:30px}
 .footer{text-align:center;color:#8a8da0;font-size:12px;margin:16px 0 28px}
 @media(max-width:720px){.shell{margin:14px auto;padding:0 11px}.layout{grid-template-columns:1fr}.panel{padding:10px}.panel h3,.panel .tip{display:none}.nav{grid-template-columns:repeat(4,1fr)}.nav button{text-align:center;padding:10px 4px;font-size:12px}.maincard{padding:17px;min-height:560px}.header{align-items:flex-start;flex-direction:column}.question{font-size:23px}.answers{grid-template-columns:1fr}.art{height:150px}.stats{width:100%}.stat{flex:1;text-align:center}.metricgrid{grid-template-columns:1fr 1fr 1fr}}
@@ -75,13 +75,91 @@ button,select,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.
 </div>
 <script>
 const data = [
-["Ruzie","Argument"],["Nap","Fake"],["verkiezingen","Election"],["Enkel","Single"],["Afspraak","Appointment / agreement"],["wisselvallig","Unpredictable / changeable"],["Overleggen","To discuss / consult"],["Nood","Emergency / need"],["Noodsituatie","Emergency situation"],["plak","Layer / slice"],["Zelfs","Even"],["Helemaal","Totally / completely"],["Machinist","Train driver"],["Streekvervoer","Regional public transport"],["Chaotisch","Chaotic / disorganized"],["De chaos","The chaos"],["Werkgever","Employer"],["Stilstaan","To stand still / stop"],["Voorstel","Proposal"],["Toeslagen","Benefits"],["vooral","Particularly / especially / mainly"],["Regelingen","Arrangements"],["Aantal","Number of"],["Veranderen","To change"],["Bang","Scared"],["Daardoor","Because of that / as a result"],["zwaarder","Heavier"],["Daarom","That's why / for that reason"],["Meedoen","To join in / participate"],["Verwarring","Confusion"],["Steekpartij","Stabbing"],["Waarna","After which / after that"],["Sterven","To die / pass away"],["Neergestoken","Stabbed"],["Hij is neergestoken","He is stabbed"],["Verdachten","Suspects"],["Slachtoffer","Victim"],["Volgens","According to"],["Reanimeren","To resuscitate"],["Bekend","Known / well-known"],["Onduidelijk","Unclear"],["Duidelijk","Clear"],["Al wel","Already"],["Onderzoek","Investigation / to investigate"],["Net","Just"],["Iets","A little bit / something"],["Erbij","With it / included"],["Buurt","Neighborhood / nearby area"],["Omschreven","Described"],["Sfeer","Atmosphere"],["Onrustig","Restless / unsettled"],["Voorstellen","To introduce / imagine"],["Ontzettend","Very / extremely"],["Heftig","Intense / shocking"],["Heftige explosie","Intense explosion"],["Daarbij","In addition / besides"],["Raken","To hit"],["Gewond","Injured"],["Hij raakte gewond","He got injured"],["Ontploffing","Blast / explosion"],["Vaak","Often"],["Vaker","More often"],["Afgaan","To go off"],["Zich","Oneself / himself / herself / itself / themselves"],["Straks","Later / soon"],["Scherven","Pieces of broken glass"],["Stof","Dust"],["Eerder","Before / earlier"],["Geplaatst","Placed / installed / posted"],["Rijden","To drive"],["Voorlopig","Temporary / for now"],["Plaatsvervangend","Vice / substitute"],["Maatregelen","Measures"],["Beveiliging","Security"],["Gelden","To apply / be valid"],["Doodlopend","Dead-end"],["Ieder","Every / any"],["Geval","Case"],["In ieder geval","In any case"]
+["Ruzie","Argument"],["Nep","Fake"],["verkiezingen","Election"],["Enkel","Single"],["Afspraak","Appointment / agreement"],["wisselvallig","Unpredictable / changeable"],["Overleggen","To discuss / consult"],["Nood","Emergency / need"],["Noodsituatie","Emergency situation"],["plak","Layer / slice"],["Zelfs","Even"],["Helemaal","Totally / completely"],["Machinist","Train driver"],["Streekvervoer","Regional public transport"],["Chaotisch","Chaotic / disorganized"],["De chaos","The chaos"],["Werkgever","Employer"],["Stilstaan","To stand still / stop"],["Voorstel","Proposal"],["Toeslagen","Benefits"],["vooral","Particularly / especially / mainly"],["Regelingen","Arrangements"],["Aantal","Number of"],["Veranderen","To change"],["Bang","Scared"],["Daardoor","Because of that / as a result"],["zwaarder","Heavier"],["Daarom","That's why / for that reason"],["Meedoen","To join in / participate"],["Verwarring","Confusion"],["Steekpartij","Stabbing"],["Waarna","After which / after that"],["Sterven","To die / pass away"],["Neergestoken","Stabbed"],["Hij is neergestoken","He is stabbed"],["Verdachten","Suspects"],["Slachtoffer","Victim"],["Volgens","According to"],["Reanimeren","To resuscitate"],["Bekend","Known / well-known"],["Onduidelijk","Unclear"],["Duidelijk","Clear"],["Al wel","Already"],["Onderzoek","Investigation / to investigate"],["Net","Just"],["Iets","A little bit / something"],["Erbij","With it / included"],["Buurt","Neighborhood / nearby area"],["Omschreven","Described"],["Sfeer","Atmosphere"],["Onrustig","Restless / unsettled"],["Voorstellen","To introduce / imagine"],["Ontzettend","Very / extremely"],["Heftig","Intense / shocking"],["Heftige explosie","Intense explosion"],["Daarbij","In addition / besides"],["Raken","To hit"],["Gewond","Injured"],["Hij raakte gewond","He got injured"],["Ontploffing","Blast / explosion"],["Vaak","Often"],["Vaker","More often"],["Afgaan","To go off"],["Zich","Oneself / himself / herself / itself / themselves"],["Straks","Later / soon"],["Scherven","Pieces of broken glass"],["Stof","Dust"],["Eerder","Before / earlier"],["Geplaatst","Placed / installed / posted"],["Rijden","To drive"],["Voorlopig","Temporary / for now"],["Plaatsvervangend","Vice / substitute"],["Maatregelen","Measures"],["Beveiliging","Security"],["Gelden","To apply / be valid"],["Doodlopend","Dead-end"],["Ieder","Every / any"],["Geval","Case"],["In ieder geval","In any case"]
 ];
 
-const icons = [
-["ruz","😠"],["nap","🎭"],["verkiez","🗳️"],["enkel","1️⃣"],["afspraak","📅"],["wissel","🌦️"],["overleg","💬"],["nood","🚨"],["plak","🧀"],["zelfs","✨"],["helemaal","💯"],["machin","🚆"],["streek","🚌"],["chaos","🌀"],["werkgever","👔"],["stil","🛑"],["voorstel","💡"],["toeslag","💶"],["regeling","📋"],["aantal","🔢"],["verander","🔄"],["bang","😟"],["daardoor","➡️"],["zwaarder","🏋️"],["daarom","💭"],["meedoen","🤝"],["verwarring","❓"],["steek","🚑"],["sterf","🕊️"],["neergestoken","🩹"],["verdacht","🕵️"],["slachtoffer","🫂"],["volgens","📰"],["reanimer","❤️"],["bekend","⭐"],["duidelijk","🔍"],["onderzoek","🔬"],["iets","🧩"],["buurt","🏘️"],["sfeer","🎨"],["onrust","🌪️"],["voorstel","👋"],["ontzettend","🚀"],["heftig","⚡"],["explos","💥"],["raken","🎯"],["gewond","🩹"],["vaak","🔁"],["straks","⏳"],["scherven","🪟"],["stof","🌫️"],["rijden","🚗"],["plaats","📍"],["maatregel","🛡️"],["beveilig","🔐"],["doodlopend","🚧"],["geval","📁"]
-];
-function iconFor(word){const w=word.toLowerCase();for(const [key,icon] of icons){if(w.includes(key))return icon}return "🧠"}
+const icons = {
+"Ruzie":"😠💢",
+"Nep":"🥸",
+"verkiezingen":"🗳️",
+"Enkel":"☝️",
+"Afspraak":"📅🤝",
+"wisselvallig":"🌦️",
+"Overleggen":"🗣️💬",
+"Nood":"🆘",
+"Noodsituatie":"🚨🚒",
+"plak":"🍰🔪",
+"Zelfs":"😲👶🏋️",
+"Helemaal":"💯",
+"Machinist":"👨‍✈️🚆",
+"Streekvervoer":"🚌🏘️",
+"Chaotisch":"🤯🧦📚",
+"De chaos":"🌪️",
+"Werkgever":"👔💼",
+"Stilstaan":"🧍🛑",
+"Voorstel":"💡📄",
+"Toeslagen":"💶➕",
+"vooral":"☝️⭐",
+"Regelingen":"📋✅",
+"Aantal":"🔢",
+"Veranderen":"🐛➡️🦋",
+"Bang":"😨",
+"Daardoor":"🌧️➡️💧",
+"zwaarder":"⚖️⬇️",
+"Daarom":"❓➡️💡",
+"Meedoen":"🙋👥",
+"Verwarring":"😵‍💫❓",
+"Steekpartij":"🔪👥",
+"Waarna":"1️⃣➡️2️⃣",
+"Sterven":"🕯️🥀",
+"Neergestoken":"🔪🤕",
+"Hij is neergestoken":"👨🔪🚑",
+"Verdachten":"🕵️👥",
+"Slachtoffer":"🤕💔",
+"Volgens":"📰👉",
+"Reanimeren":"🫀🙌",
+"Bekend":"🌟🧑‍🎤",
+"Onduidelijk":"🌫️👓",
+"Duidelijk":"👓✅",
+"Al wel":"✔️⏰",
+"Onderzoek":"🔎📁",
+"Net":"⏱️🔙",
+"Iets":"🤏",
+"Erbij":"🍟➕🥤",
+"Buurt":"🏘️",
+"Omschreven":"📝👤",
+"Sfeer":"🕯️🎶",
+"Onrustig":"😣🔄",
+"Voorstellen":"👋😊",
+"Ontzettend":"🤩‼️",
+"Heftig":"😱⚡",
+"Heftige explosie":"💥🔥",
+"Daarbij":"➕📌",
+"Raken":"🎯",
+"Gewond":"🩹",
+"Hij raakte gewond":"👨🤕🏥",
+"Ontploffing":"💣💥",
+"Vaak":"🔁",
+"Vaker":"🔁📈",
+"Afgaan":"⏰🔔",
+"Zich":"🪞🧍",
+"Straks":"⏳🔜",
+"Scherven":"🪟💔",
+"Stof":"🧹💨",
+"Eerder":"⏪",
+"Geplaatst":"📌✅",
+"Rijden":"🚗💨",
+"Voorlopig":"⏸️📆",
+"Plaatsvervangend":"👤🔄👤",
+"Maatregelen":"📏🚧",
+"Beveiliging":"💂🔐",
+"Gelden":"📜✔️",
+"Doodlopend":"🛣️⛔",
+"Ieder":"👤👤👤",
+"Geval":"🗂️",
+"In ieder geval":"🤷👍"
+};
+function iconFor(word){return icons[word]||"🧠"}
 const KEY="dutchVocabQuiz_v2";
 function fresh(){return {xp:0,streak:0,correct:0,wrong:0,seen:[],mastered:[],missed:[],attempts:{}}}
 let saved;try{saved=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){saved=fresh()}
